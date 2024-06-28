@@ -1,0 +1,1 @@
+Join our [Discord server](https://discord.gg/newb-community-844591537430069279) for support.
