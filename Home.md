@@ -1,6 +1,8 @@
-# newb-x-mcbe wiki
+Welcome to the official wiki page for Newb X Legacy!
 
-This page is WIP
+## Quick links
+
+- **[Customization]()**
 
 ## Features
 
