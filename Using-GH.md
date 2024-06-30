@@ -77,3 +77,119 @@ To run builder:
 It may take a minute or two to finish.
 You can find the final pack files under artifacts section of that workflow run.
 If the workflow fails, you can check log to see the error.
+
+
+## Pulling latest changes from my repository
+
+Make sure to commit all your changes first.
+
+Add my repository to your remotes:
+```
+git remote add upstream https://github.com/devendrn/newb-x-mcbe
+```
+
+Now pull latest changes:
+```
+git pull upstream/main
+```
+
+If pull fails with conflicts, you have to manually merge changes:
+```
+git merge upstream/main
+```
+This should give an output similar to the following:
+```
+deven@dell3515:~/newb-x-future$ git merge upstream/main
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+CONFLICT (modify/delete): assets/COPYRIGHT.txt deleted in upstream/main and modified in HEAD.  Version HEAD of assets/COPYRIGHT.txt left in tree.
+Auto-merging src/materials/EndSky/fragment.sc
+CONFLICT (content): Merge conflict in src/materials/EndSky/fragment.sc
+Auto-merging src/newb/pack_config.toml
+CONFLICT (content): Merge conflict in src/newb/pack_config.toml
+Automatic merge failed; fix conflicts and then commit the result.
+```
+Git will automatically merge both of our changes in the following way when there is a conflict. 
+```
+<<<<<<< HEAD
+Your code block
+=======
+My code block
+>>>>>>> upstream/main
+```
+You have to manually add changes from my code block to your code block. You have to do this for all files with conflict.
+
+Example: pack_toml.config
+```
+<<<<<<< HEAD
+name = "Newb X Future"
+version = [0, 16, 0]
+url = "https://github.com/1sekon/newb-x-future/"
+authors = ["1sekon"]
+min_supported_mc_version = [1, 20, 80]
+=======
+name = "Newb X Legacy"
+version = [0, 15, 0]
+min_supported_mc_version = [1, 20, 80]
+url = "https://devendrn.github.io/newb-shader/"
+authors = ["devendrn"]
+>>>>>>> upstream/main
+```
+After comparing both block, keep the changes you want and remove the ones you don't. 
+For the above example you would update it to:
+```
+name = "Newb X Future"
+version = [0, 16, 0]
+min_supported_mc_version = [1, 20, 80]
+url = "https://github.com/1sekon/newb-x-future/"
+authors = ["1sekon", "devendrn"]
+```
+Make sure to remove `=======` and `>>>>>>>` lines after resolving the issue
+
+Here's another example: `src/materials/EndSky/fragment.sc`
+```
+<<<<<<< HEAD
+uniform vec4 ViewPositionAndTime;
+
+SAMPLER2D(s_MatTexture, 0);
+
+void main() {
+  vec4 diffuse = texture2D(s_MatTexture, v_texcoord0);
+  vec3 bloom1 = nlGlow(s_MatTexture, v_texcoord0, diffuse, nlGlowShimmer(normalize(v_posTime.xyz), ViewPositionAndTime.w), 256.0, 256.0);
+  vec3 nPos = normalize(v_posTime.xyz);
+=======
+SAMPLER2D_AUTOREG(s_SkyTexture);
+#endif
+
+void main() {
+#ifndef INSTANCING
+  vec4 diffuse = texture2D(s_SkyTexture, v_texcoord0);
+>>>>>>> upstream/main
+```
+You can send this snippet in #customization-help channel of our discord server, if you can't understand the changes. In the above example, you can see that I (upstream/main) updated texture sampler to fix a bug. You have to add the same change to your code.
+```
+uniform vec4 ViewPositionAndTime;
+
+SAMPLER2D_AUTOREG(s_SkyTexture);
+
+void main() {
+  vec4 diffuse = texture2D(s_SkyTexture, v_texcoord0);
+  vec3 bloom1 = nlGlow(s_SkyTexture, v_texcoord0, diffuse, nlGlowShimmer(normalize(v_posTime.xyz), ViewPositionAndTime.w), 256.0, 256.0);
+  vec3 nPos = normalize(v_posTime.xyz);
+```
+
+After resolving issues in all files, run `git diff` to make sure you have have not missed any conflicts.
+
+Now build the shader by running `./build.sh pack` and test it to make sure everything works as expected. 
+
+If everything is okay, you are ready to complete the merge. Run:
+```
+git add .
+git commit
+```
+It will open a text editor. Save the text file to confirm changes. (If the text editor is nano: To save file, press `ctrl + o` , then press `enter` to confirm filename)
+
+The merge should be successful by now. You can check git log to make sure you got my commits:
+```
+git log --oneline
+```
