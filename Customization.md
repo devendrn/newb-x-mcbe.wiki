@@ -14,18 +14,16 @@ Install dependencies:
 ```
 pkg install python git
 ```
-```
-pip install lazurite rich
-```
 
 Now clone the repository:
 ```
 git clone https://github.com/devendrn/newb-x-mcbe
 ```
 
-Go inside directory, and run setup:
+Go inside directory, install required packages and run setup:
 ```
 cd newb-x-mcbe
+pip install -r requirements.txt
 ./build.sh setup
 ```
 
@@ -40,7 +38,7 @@ You can now see a new storage entry in sidebar from which you can access Termux 
 ### Building shader materials
 
 > [!TIP]
-> Double tap `↹` to autcomplete commands in Termux.
+> Double tap `↹` to autcomplete commands in Termux. Install `bash-completion` for better completion.
 
 In Termux, go inside newb-x-mcbe folder:
 ```
