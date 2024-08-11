@@ -10,6 +10,11 @@ Install **[Termux](https://f-droid.org/repo/com.termux_1020.apk)** and **[NMM Fi
 
 Open Termux. Then copy-paste and run the following commands:
 
+Upgrade Termux packages:
+```
+pkg upgrade
+```
+
 Install dependencies:
 ```
 pkg install python git
