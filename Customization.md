@@ -22,7 +22,7 @@ pkg install python git
 
 Now clone the repository:
 ```
-git clone https://github.com/devendrn/newb-x-mcbe
+git clone https://github.com/devendrn/newb-x-mcbe -c core.symlinks=true
 ```
 
 Go inside directory, install required packages and run setup:
